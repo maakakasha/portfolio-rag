@@ -37,7 +37,7 @@ def ask(
 
     # Step 2: AUGMENT - build a prompt that includes the retrieved context
     augmented_prompt = f"""Use the following context to answer the question.
-If the context doesn't contain relevant information, say so.
+If the context doesn't contain relevant information, say: "I'm afraid that I do not possess enough information to answer this question. May I help you with anything else related to Mahmoud's expertise?".
 
 Context:
 {context}
@@ -46,7 +46,7 @@ Question: {question}"""
 
     # Step 3: GENERATE - send the augmented prompt to the local LLM
     response = ollama.chat(
-        model="qwen2.5:0.5b",
+        model="gpt-oss:120b-cloud",
         messages=[{"role": "user", "content": augmented_prompt}],
     )
 
